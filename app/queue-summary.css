@@ -40,7 +40,7 @@
   background: var(--surface-raised);
   margin-top: var(--space-8);
 }
-@media (max-width: 1200px) {
+@media (max-width: 1050px) {
   .metric { padding: var(--gap); }
   .summary-ring { width: var(--page); }
   .metric > strong { font-size: var(--font-2xl); }
