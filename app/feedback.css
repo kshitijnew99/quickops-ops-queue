@@ -1,0 +1,78 @@
+/* Adapted from the five free transitions-dev recipes for the queue. */
+:root { --settle: cubic-bezier(.18,.78,.26,1); }
+fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.digits { display: inline-flex; font-variant-numeric: tabular-nums; }
+.digit { display: inline-block; }
+.primary .action-slot, .primary .action-slot span {
+  margin: 0;
+  font-size: inherit;
+}
+.action-slot { display: grid; align-items: center; justify-items: center; }
+.action-slot > span { grid-area: 1 / 1; }
+.action-size { visibility: hidden; }
+.action-label { display: inline-flex; align-items: center; gap: var(--space-5); }
+.assign-button { min-height: var(--page); }
+.capacity-track {
+  background: var(--surface-base);
+  height: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+}
+.capacity-track > div {
+  height: 100%;
+  background: var(--focus);
+  transform-origin: left;
+}
+.notice.toast {
+  position: fixed;
+  z-index: 8;
+  bottom: max(var(--gap), env(safe-area-inset-bottom));
+  right: var(--gap);
+  margin: 0;
+  width: fit-content;
+  max-width: min(30rem, 100% - 2 * var(--gap));
+  flex-direction: row;
+  align-items: center;
+  padding: var(--space-5) var(--space-8);
+  gap: var(--space-6);
+  box-shadow: 0 var(--space-5) var(--pad) color-mix(in srgb, var(--surface-base) 40%, transparent);
+}
+.toast svg { flex: none; }
+.toast span { overflow-wrap: anywhere; }
+.toast button { min-width: var(--control-height); flex: none; }
+.toast button[aria-label] { font-size: var(--font-xl); text-decoration: none; }
+@media (max-width: 700px) {
+  .notice.toast { top: calc(var(--header-height) + var(--space-5)); bottom: auto; }
+}
+.placeholder { background: var(--border-subtle); border-radius: var(--radius-xs); }
+.metric-placeholder { width: 1.5em; height: 1.55em; }
+.loading-agent .agent-top > :last-child { width: 35%; height: var(--pad); }
+.loading-agent .capacity-label > div { width: 100%; height: 1.55em; }
+td .placeholder { height: var(--gap); width: 70%; margin-block: var(--gap); }
+td:first-child .placeholder { width: 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .capacity-track > div { transition: transform var(--duration-fast) var(--settle); }
+  .digit { animation: pop-digit 230ms var(--settle) backwards; }
+  .digit + .digit { animation-delay: 35ms; }
+  .action-label { animation: swap-label 180ms var(--settle); }
+  .check-stroke { stroke-dasharray: 1; animation: draw-check var(--duration-fast) var(--settle); }
+  .toast { animation: toast-in 240ms var(--settle); }
+  .toast[data-closing=true] { animation: toast-out var(--duration-instant) ease-out forwards; }
+  .placeholder { animation: pulse 950ms ease-in-out infinite alternate; }
+  article.agent, tbody { animation: reveal-data 200ms ease-out; }
+}
+@keyframes pop-digit {
+  from { opacity: 0; transform: translateY(.22em) scale(.94); filter: blur(2px); }
+}
+@keyframes swap-label {
+  from { opacity: 0; transform: translateY(.3em); filter: blur(2px); }
+}
+@keyframes draw-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--gap)) scale(.98); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(var(--space-5)); } }
+@keyframes pulse { to { opacity: .5; } }
+@keyframes reveal-data { from { opacity: .25; } }
+@media (forced-colors: active) {
+  .capacity-track { border: 1px solid CanvasText; }
+  .capacity-track > div { background: Highlight; forced-color-adjust: none; }
+}
